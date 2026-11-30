@@ -54,3 +54,8 @@ class CrmLead(models.Model):
             oppo.oppo_code = (self.env["ir.sequence"].next_by_code
                               ("code.opportunity.crm"))
         return oppo
+
+
+
+
+# kkkkkk
