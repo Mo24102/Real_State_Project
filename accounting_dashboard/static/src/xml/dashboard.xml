@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="accounting_dashboard.Dashboard">
+        <div class="o_accounting_dashboard">
+            <header class="o_accounting_dashboard_header">
+                <div>
+                    <div class="o_accounting_dashboard_eyebrow">FINANCE OVERVIEW</div>
+                    <h1>Accounting Dashboard</h1>
+                    <p>Monitor performance, cash position, and outstanding balances.</p>
+                </div>
+                <div class="o_accounting_dashboard_filters">
+                    <select class="form-select" aria-label="Reporting period"
+                            t-att-value="state.preset" t-on-change="onPresetChange">
+                        <option value="this_year">This year</option>
+                        <option value="this_month">This month</option>
+                        <option value="last_month">Last month</option>
+                        <option value="last_12_months">Last 12 months</option>
+                        <option value="custom">Custom range</option>
+                    </select>
+                    <input class="form-control" type="date" name="date_from" aria-label="Start date"
+                           t-att-value="state.date_from" t-on-change="onDateChange"/>
+                    <span class="o_accounting_dashboard_date_separator">to</span>
+                    <input class="form-control" type="date" name="date_to" aria-label="End date"
+                           t-att-value="state.date_to" t-on-change="onDateChange"/>
+                    <button class="btn btn-primary" type="button" t-on-click="loadData"
+                            t-att-disabled="state.loading">
+                        <i class="fa fa-refresh" t-att-class="state.loading ? 'fa-spin' : ''"/>
+                        <span class="ms-1">Refresh</span>
+                    </button>
+                </div>
+            </header>
+
+            <div t-if="state.error" class="alert alert-danger" role="alert">
+                <i class="fa fa-exclamation-circle me-2"/>
+                <t t-esc="state.error"/>
+            </div>
+
+            <div t-if="state.loading &amp;&amp; !state.monthly.length"
+                 class="o_accounting_dashboard_loading">
+                <span class="fa fa-spinner fa-spin"/>
+                <span>Loading your financial overview...</span>
+            </div>
+
+            <t t-if="!state.loading &amp;&amp; !state.error">
+                <section class="o_accounting_dashboard_metrics">
+                    <article class="o_accounting_metric o_metric_revenue">
+                        <div class="o_accounting_metric_top">
+                            <span>Revenue</span>
+                            <span class="o_accounting_metric_icon"><i class="fa fa-line-chart"/></span>
+                        </div>
+                        <strong t-esc="formatAmount(state.revenue)"/>
+                        <small>Posted income in selected period</small>
+                    </article>
+                    <article class="o_accounting_metric o_metric_expenses">
+                        <div class="o_accounting_metric_top">
+                            <span>Expenses</span>
+                            <span class="o_accounting_metric_icon"><i class="fa fa-credit-card"/></span>
+                        </div>
+                        <strong t-esc="formatAmount(state.expenses)"/>
+                        <small>Posted expenses in selected period</small>
+                    </article>
+                    <article class="o_accounting_metric o_metric_profit">
+                        <div class="o_accounting_metric_top">
+                            <span>Net profit</span>
+                            <span class="o_accounting_metric_icon"><i class="fa fa-bar-chart"/></span>
+                        </div>
+                        <strong t-esc="formatAmount(state.profit)"/>
+                        <small>
+                            Net margin:
+                            <t t-esc="state.margin.toFixed(1)"/>%
+                        </small>
+                    </article>
+                    <article class="o_accounting_metric o_metric_cash">
+                        <div class="o_accounting_metric_top">
+                            <span>Cash &amp; bank</span>
+                            <span class="o_accounting_metric_icon"><i class="fa fa-university"/></span>
+                        </div>
+                        <strong t-esc="formatAmount(state.cash)"/>
+                        <small>Current posted balance</small>
+                    </article>
+                </section>
+
+                <section class="o_accounting_dashboard_main_grid">
+                    <article class="o_accounting_panel o_accounting_trend">
+                        <div class="o_accounting_panel_heading">
+                            <div>
+                                <h2>Income &amp; expenses</h2>
+                                <p>Monthly comparison · last 12 months</p>
+                            </div>
+                            <div class="o_accounting_legend">
+                                <span><i class="o_legend_revenue"/> Revenue</span>
+                                <span><i class="o_legend_expenses"/> Expenses</span>
+                            </div>
+                        </div>
+                        <div t-if="!state.has_accounting_data" class="o_accounting_empty">
+                            <i class="fa fa-bar-chart"/>
+                            <strong>No accounting activity yet</strong>
+                            <span>Post invoices and journal entries to see your financial trends.</span>
+                        </div>
+                        <div t-else="" class="o_accounting_chart">
+                            <t t-foreach="state.monthly" t-as="month" t-key="month.label">
+                                <div class="o_accounting_chart_row">
+                                    <span class="o_accounting_chart_month" t-esc="month.label"/>
+                                    <div class="o_accounting_chart_bars">
+                                        <div class="o_accounting_chart_track">
+                                            <div class="o_accounting_chart_bar o_chart_revenue"
+                                                 t-att-style="'width: ' + barWidth(month.revenue)"/>
+                                        </div>
+                                        <div class="o_accounting_chart_track">
+                                            <div class="o_accounting_chart_bar o_chart_expenses"
+                                                 t-att-style="'width: ' + barWidth(month.expenses)"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_accounting_chart_values">
+                                        <span t-esc="formatAmount(month.revenue)"/>
+                                        <span t-esc="formatAmount(month.expenses)"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </article>
+
+                    <article class="o_accounting_panel o_accounting_period_summary">
+                        <div class="o_accounting_panel_heading">
+                            <div>
+                                <h2>Period summary</h2>
+                                <p>Posted documents in selected period</p>
+                            </div>
+                            <i class="fa fa-file-text-o o_accounting_heading_icon"/>
+                        </div>
+                        <div class="o_accounting_summary_row">
+                            <span><i class="fa fa-arrow-circle-down text-success"/> Customer invoices</span>
+                            <strong t-esc="state.invoice_count"/>
+                        </div>
+                        <div class="o_accounting_summary_row">
+                            <span><i class="fa fa-arrow-circle-up text-warning"/> Vendor bills</span>
+                            <strong t-esc="state.bill_count"/>
+                        </div>
+                        <div class="o_accounting_summary_row o_accounting_summary_overdue">
+                            <span><i class="fa fa-clock-o text-danger"/> Overdue invoices</span>
+                            <strong t-esc="state.overdue_invoice_count"/>
+                        </div>
+                        <div class="o_accounting_summary_row o_accounting_summary_overdue">
+                            <span><i class="fa fa-clock-o text-danger"/> Overdue bills</span>
+                            <strong t-esc="state.overdue_bill_count"/>
+                        </div>
+                        <div class="o_accounting_summary_note">
+                            Period: <t t-esc="state.date_from"/> – <t t-esc="state.date_to"/>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="o_accounting_balances_grid">
+                    <article class="o_accounting_panel o_accounting_balance_panel">
+                        <div class="o_accounting_panel_heading">
+                            <div>
+                                <h2>Customer receivables</h2>
+                                <p>Outstanding posted customer balances</p>
+                            </div>
+                            <span class="o_accounting_balance_badge o_badge_receivable">
+                                <i class="fa fa-users"/>
+                            </span>
+                        </div>
+                        <strong class="o_accounting_balance_total"
+                                t-esc="formatAmount(state.receivables.total)"/>
+                        <div class="o_accounting_balance_breakdown">
+                            <div>
+                                <span>Not yet overdue</span>
+                                <strong t-esc="formatAmount(state.receivables.current)"/>
+                            </div>
+                            <div>
+                                <span>Overdue</span>
+                                <strong class="text-danger" t-esc="formatAmount(state.receivables.overdue)"/>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="o_accounting_panel o_accounting_balance_panel">
+                        <div class="o_accounting_panel_heading">
+                            <div>
+                                <h2>Vendor payables</h2>
+                                <p>Outstanding posted vendor balances</p>
+                            </div>
+                            <span class="o_accounting_balance_badge o_badge_payable">
+                                <i class="fa fa-truck"/>
+                            </span>
+                        </div>
+                        <strong class="o_accounting_balance_total"
+                                t-esc="formatAmount(state.payables.total)"/>
+                        <div class="o_accounting_balance_breakdown">
+                            <div>
+                                <span>Not yet overdue</span>
+                                <strong t-esc="formatAmount(state.payables.current)"/>
+                            </div>
+                            <div>
+                                <span>Overdue</span>
+                                <strong class="text-danger" t-esc="formatAmount(state.payables.overdue)"/>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer class="o_accounting_dashboard_footer">
+                    Figures are based on posted journal entries for the active company.
+                    Receivables and payables show outstanding balances as of
+                    <t t-esc="state.today"/>.
+                </footer>
+            </t>
+        </div>
+    </t>
+</templates>
