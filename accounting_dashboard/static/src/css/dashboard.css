@@ -1,0 +1,427 @@
+.o_accounting_dashboard {
+    --o-accounting-ink: #172b4d;
+    --o-accounting-muted: #748198;
+    --o-accounting-border: #e8edf3;
+    --o-accounting-green: #20a879;
+    --o-accounting-red: #e36a71;
+    min-height: calc(100vh - 46px);
+    padding: 32px clamp(20px, 3vw, 48px);
+    color: var(--o-accounting-ink);
+    background: #f5f7fb;
+}
+
+.o_accounting_dashboard_header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.o_accounting_dashboard_header h1 {
+    margin: 4px 0 6px;
+    color: var(--o-accounting-ink);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.o_accounting_dashboard_header p,
+.o_accounting_panel_heading p {
+    margin: 0;
+    color: var(--o-accounting-muted);
+    font-size: 13px;
+}
+
+.o_accounting_dashboard_eyebrow {
+    color: #7485a0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.o_accounting_dashboard_filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.o_accounting_dashboard_filters .form-select {
+    width: 145px;
+}
+
+.o_accounting_dashboard_filters input {
+    width: 142px;
+}
+
+.o_accounting_dashboard_date_separator {
+    color: var(--o-accounting-muted);
+    font-size: 12px;
+}
+
+.o_accounting_dashboard_filters .btn {
+    white-space: nowrap;
+}
+
+.o_accounting_dashboard_metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.o_accounting_metric,
+.o_accounting_panel {
+    border: 1px solid var(--o-accounting-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(34 51 84 / 4%);
+}
+
+.o_accounting_metric {
+    min-width: 0;
+    padding: 20px;
+}
+
+.o_accounting_metric_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    color: #58677d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.o_accounting_metric_icon,
+.o_accounting_balance_badge {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.o_metric_revenue .o_accounting_metric_icon {
+    color: #14825f;
+    background: #e8f7f1;
+}
+
+.o_metric_expenses .o_accounting_metric_icon {
+    color: #c55861;
+    background: #fff0f1;
+}
+
+.o_metric_profit .o_accounting_metric_icon {
+    color: #536ed0;
+    background: #eef1ff;
+}
+
+.o_metric_cash .o_accounting_metric_icon {
+    color: #b17a1e;
+    background: #fff6e5;
+}
+
+.o_accounting_metric > strong {
+    display: block;
+    overflow: hidden;
+    color: var(--o-accounting-ink);
+    font-size: clamp(20px, 2vw, 27px);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_accounting_metric > small {
+    display: block;
+    margin-top: 7px;
+    color: var(--o-accounting-muted);
+    font-size: 11px;
+}
+
+.o_accounting_dashboard_main_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.o_accounting_panel {
+    min-width: 0;
+    padding: 22px;
+}
+
+.o_accounting_panel_heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.o_accounting_panel_heading h2 {
+    margin: 0 0 5px;
+    color: var(--o-accounting-ink);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.o_accounting_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 2px;
+    color: #66748a;
+    font-size: 11px;
+}
+
+.o_accounting_legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.o_accounting_legend i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.o_legend_revenue,
+.o_chart_revenue {
+    background: var(--o-accounting-green);
+}
+
+.o_legend_expenses,
+.o_chart_expenses {
+    background: var(--o-accounting-red);
+}
+
+.o_accounting_chart {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.o_accounting_chart_row {
+    display: grid;
+    grid-template-columns: 35px minmax(50px, 1fr) minmax(125px, 170px);
+    align-items: center;
+    gap: 12px;
+}
+
+.o_accounting_chart_month {
+    color: #77849a;
+    font-size: 11px;
+}
+
+.o_accounting_chart_bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.o_accounting_chart_track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f0f2f6;
+}
+
+.o_accounting_chart_bar {
+    height: 100%;
+    min-width: 0;
+    border-radius: inherit;
+    transition: width 180ms ease;
+}
+
+.o_accounting_chart_values {
+    display: flex;
+    justify-content: space-between;
+    gap: 7px;
+    color: #637087;
+    font-size: 10px;
+    text-align: right;
+}
+
+.o_accounting_chart_values span {
+    overflow: hidden;
+    max-width: 50%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_accounting_heading_icon {
+    padding: 10px;
+    border-radius: 9px;
+    color: #6179cf;
+    background: #eef1ff;
+}
+
+.o_accounting_summary_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f2f6;
+    color: #526179;
+    font-size: 12px;
+}
+
+.o_accounting_summary_row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.o_accounting_summary_row strong {
+    color: var(--o-accounting-ink);
+    font-size: 14px;
+}
+
+.o_accounting_summary_note {
+    padding-top: 14px;
+    color: var(--o-accounting-muted);
+    font-size: 10px;
+}
+
+.o_accounting_balances_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.o_accounting_balance_badge {
+    color: #4676c9;
+    background: #edf4ff;
+}
+
+.o_badge_payable {
+    color: #a87421;
+    background: #fff5e3;
+}
+
+.o_accounting_balance_total {
+    display: block;
+    margin: 0 0 20px;
+    color: var(--o-accounting-ink);
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.o_accounting_balance_breakdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.o_accounting_balance_breakdown div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f7f8fb;
+}
+
+.o_accounting_balance_breakdown span {
+    color: var(--o-accounting-muted);
+    font-size: 11px;
+}
+
+.o_accounting_balance_breakdown strong {
+    color: var(--o-accounting-ink);
+    font-size: 14px;
+}
+
+.o_accounting_dashboard_footer {
+    padding: 18px 2px 0;
+    color: var(--o-accounting-muted);
+    font-size: 11px;
+}
+
+.o_accounting_dashboard_loading,
+.o_accounting_empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 180px;
+    color: var(--o-accounting-muted);
+    font-size: 13px;
+}
+
+.o_accounting_empty {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.o_accounting_empty > i {
+    margin-bottom: 4px;
+    color: #a8b3c5;
+    font-size: 25px;
+}
+
+.o_accounting_empty strong {
+    color: #53627a;
+    font-size: 13px;
+}
+
+.o_accounting_empty span {
+    max-width: 300px;
+    font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+    .o_accounting_dashboard_header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .o_accounting_dashboard_metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_accounting_dashboard_main_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .o_accounting_dashboard {
+        padding: 22px 14px;
+    }
+
+    .o_accounting_dashboard_filters {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .o_accounting_dashboard_filters .form-select,
+    .o_accounting_dashboard_filters input {
+        width: 100%;
+    }
+
+    .o_accounting_dashboard_date_separator {
+        display: none;
+    }
+
+    .o_accounting_dashboard_metrics,
+    .o_accounting_balances_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o_accounting_panel {
+        padding: 17px;
+    }
+
+    .o_accounting_chart_row {
+        grid-template-columns: 30px minmax(45px, 1fr) minmax(85px, 110px);
+        gap: 7px;
+    }
+}
