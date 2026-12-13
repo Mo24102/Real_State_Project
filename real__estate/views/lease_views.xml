@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LEASE TREE VIEW -->
+
+    <record id="view_lease_tree" model="ir.ui.view">
+
+        <field name="name">real.estate.lease.tree</field>
+        <field name="model">real_estate.lease</field>
+
+        <field name="arch" type="xml">
+
+            <tree string="Lease"
+                  decoration-success="state == 'confirmed'"
+                  decoration-danger="state == 'expired'"
+                  decoration-muted="state == 'cancelled'">
+
+                <field name="name" />
+                <field name="property_id" />
+                <field name="tenant_id" />
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="duration_months"/>
+                <!-- <field name="is_active" readonly="1"/> -->
+                <field name="monthly_rent"/>
+                <field name="deposit_paid"/>
+                <field name="state" widget="badge"/>
+
+
+            </tree>
+
+        </field>
+
+    </record>
+
+
+    <!-- LEASE FORM VIEW -->
+
+    <record id="view_lease_form" model="ir.ui.view">
+
+        <field name="name">real.estate.lease.form</field>
+        <field name="model">real_estate.lease</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Lease Agreement">
+
+                <header>
+
+                    
+                           
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_active" string="Activate" type="object" invisible="state == 'active'" class="oe_highlight"/>
+                    <button name="action_at_risk" string="At Risk" type="object" invisible="state == 'at_risk'" class="oe_highlight"/>
+                    <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+
+                        <label for="name"/>
+
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+
+                    </div>
+
+                    <group>
+
+                        <group string="Agreement Information">
+
+                            <field name="property_id"
+                                   options="{'no_create': True}"/>
+
+                            <field name="tenant_id"
+                                   options="{'no_create': True}"/>
+
+                        </group>
+
+                        <group string="Lease Period">
+
+                            <field name="start_date" />
+                            <field name="end_date" />
+                            <field name="duration_months" readonly="1"/>
+                            <field name="is_active" readonly="1"/>
+
+                        </group>
+
+                    </group>
+
+                    <group string="Financial Information">
+
+                        <field name="monthly_rent" />
+                        <field name="deposit_paid"/>
+
+                    </group>
+                    <notebook>
+
+                        <page string="Notes">
+
+                            <field name="notes" readonly="1"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+
+        </field>
+
+    </record>
+
+
+    <!-- LEASE SEARCH VIEW -->
+
+    <record id="view_lease_search" model="ir.ui.view">
+
+        <field name="name">real.estate.lease.search</field>
+        <field name="model">real_estate.lease</field>
+
+        <field name="arch" type="xml">
+
+            <search string="Search Leases">
+
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="tenant_id"/>
+                <field name="created_by"/>
+
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                    
+                />
+
+                <filter
+                    name="active"
+                    string="Active"
+                    domain="[('state', '=', 'active')]"
+                />
+                <filter
+                    name="at_risk"
+                    string="At Risk"
+                    domain="[('state', '=', 'at_risk')]"/>
+
+                <filter
+                    name="expired"
+                    string="Expired"
+                    domain="[('state', '=', 'expired')]"
+                />
+
+                <filter
+                    name="cancelled"
+                    string="Cancelled"
+                    domain="[('state', '=', 'cancelled')]"
+                />
+
+                <group expand="0" string="Group By">
+
+                    <filter
+                        name="group_property"
+                        string="Property"
+                        context="{'group_by': 'property_id'}"
+                    />
+
+                    <filter
+                        name="group_tenant"
+                        string="Tenant"
+                        context="{'group_by': 'tenant_id'}"
+                    />
+
+                    <filter
+                        name="group_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"
+                    />
+
+                </group>
+
+            </search>
+
+        </field>
+
+    </record>
+
+
+    <!-- LEASE ACTION -->
+
+    <record id="action_real_estate_lease"
+            model="ir.actions.act_window">
+
+        <field name="name">Lease Agreements</field>
+
+        <field name="res_model">real_estate.lease</field>
+
+        <field name="view_mode">tree,form</field>
+
+        <field name="search_view_id"
+               ref="view_lease_search"/>
+
+    </record>
+
+</odoo>

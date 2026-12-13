@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================== -->
+    <!-- PROPERTY TREE VIEW -->
+    <!-- ===================== -->
+
+    <record id="view_property_tree" model="ir.ui.view">
+
+        <field name="name">real.estate.property.tree</field>
+
+        <field name="model">real_estate.property</field>
+
+        <field name="arch" type="xml">
+
+            <tree string="Properties" decoration-info="property_type == 'apartment'" decoration-danger="property_type == 'villa'" decoration-success="property_type == 'house'" decoration-muted="property_type == 'commercial'">
+
+
+                <field name="name"/>
+                <field name="property_type"/>
+                <field name="price"/>
+                <field name="bedrooms"/>
+                <field name="square_meters"/>
+                <field name="agent_id"/>
+                <field name="available"/>
+
+            </tree>
+
+        </field>
+
+    </record>
+
+
+    <!-- ===================== -->
+    <!-- PROPERTY FORM VIEW -->
+    <!-- ===================== -->
+
+    <record id="view_property_form" model="ir.ui.view">
+
+        <field name="name">real.estate.property.form</field>
+
+        <field name="model">real_estate.property</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Property">
+                 <header>
+                    <button name="mark_as_available" string="Mark as Available" type="object" invisible="available" class="oe_highlight"/>
+                    <button name="mark_as_not_available" string="Mark as Not Available" type="object" invisible="not available" class="oe_highlight"/>
+                    <button name="get_available_property" string="Get Property Name" type="object"  class="oe_highlight"/>
+                </header>
+                <sheet>
+
+                    <div class="oe_title">
+
+                        <label for="name"/>
+
+                        <h1>
+                            <field name="name"
+                                   placeholder="Property Name"/>
+                        </h1>
+
+                    </div>
+
+                    <group>
+
+                        <group string="Property Information">
+
+                            <field name="property_type"/>
+                            <field name="bedrooms"/>
+                            <field name="square_feet"/>
+                            <field name="square_meters"/>
+
+                        </group>
+
+                        <group string="Financial Information">
+
+                            <field name="price" groups="real__estate.group_property_manager"/>
+                            <field name="agent_id"/>
+                            <field name="available"/>
+
+                        </group>
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Description">
+
+                            <field name="description"/>
+
+                        </page>
+
+                        <page string="Lease Agreements">
+
+                            <field name="lease_ids">
+
+                                <tree>
+
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="monthly_rent"/>
+                                    <field name="state"/>
+
+                                </tree>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+
+        </field>
+
+    </record>
+
+
+    <!-- ===================== -->
+    <!-- PROPERTY SEARCH VIEW -->
+    <!-- ===================== -->
+
+    <record id="view_property_search" model="ir.ui.view">
+
+        <field name="name">real.estate.property.search</field>
+
+        <field name="model">real_estate.property</field>
+
+        <field name="arch" type="xml">
+
+            <search string="Search Properties">
+
+                <field name="name"/>
+                <field name="property_type"/>
+                <field name="agent_id"/>
+
+                <filter
+                    name="available"
+                    string="Available"
+                    domain="[('available', '=', True)]"
+                />
+
+                <filter
+                    name="not_available"
+                    string="Not Available"
+                    domain="[('available', '=', False)]"
+                />
+
+                <group expand="0" string="Group By">
+
+                    <filter
+                        name="group_property_type"
+                        string="Property Type"
+                        context="{'group_by': 'property_type'}"
+                    />
+
+                    <filter
+                        name="group_agent"
+                        string="Agent"
+                        context="{'group_by': 'agent_id'}"
+                    />
+
+                </group>
+
+            </search>
+
+        </field>
+
+    </record>
+
+
+    <!-- ===================== -->
+    <!-- PROPERTY ACTION -->
+    <!-- ===================== -->
+
+    <record id="action_real_estate_property"
+            model="ir.actions.act_window">
+
+        <field name="name">Properties</field>
+
+        <field name="res_model">real_estate.property</field>
+
+        <field name="view_mode">tree,form</field>
+
+        <field name="search_view_id"
+               ref="view_property_search"/>
+
+    </record>
+
+</odoo>

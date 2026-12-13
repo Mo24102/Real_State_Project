@@ -2,33 +2,54 @@
 {
     'name': "Real_Estate",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    #'summary': "Short (1 phrase/line) summary of the module's purpose",
 
     'description': """
-Long description of module's purpose
+        Real Estate Management System
+
+        Features:
+        - Property Management
+        - Tenant Management
+        - Lease Management
+        - Property Availability
+        - Lease Reference Sequence
     """,
 
-    'author': "My Company",
+    'author': 'Mohamed Asran',
     'website': "https://www.yourcompany.com",
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Uncategorized',
-    'version': '0.1',
+    'category': 'Real Estate',
+    'summary': 'Manage Properties, Tenants and Lease Agreements',
+    'version': '17.0.1.0.0',
 
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
+    
+    'license': 'LGPL-3',
 
+    'depends': [
+        'base',
+        'crm',
+    ],
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/crm_lead_views.xml',
+        'views/contact.xml',
+        'views/property_views.xml',
+        'views/tenant_views.xml',
+        'data/sequence.xml',
+        'views/lease_views.xml',
+        'views/menu_views.xml'
+        
+        
+        
+        
     ],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
     ],
 }
-

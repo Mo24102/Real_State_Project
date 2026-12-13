@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- MAIN MENU -->
+
+    <menuitem
+        id="menu_real_estate_root"
+        name="Real Estate"
+        sequence="10"
+    />
+
+
+    <!-- PROPERTY MENU -->
+
+    <menuitem
+        id="menu_real_estate_property"
+        name="Properties"
+        parent="menu_real_estate_root"
+        action="action_real_estate_property"
+        sequence="10"
+    />
+
+
+    <!-- TENANT MENU -->
+
+    <menuitem
+        id="menu_real_estate_tenant"
+        name="Tenants"
+        parent="menu_real_estate_root"
+        action="action_real_estate_tenant"
+        sequence="20"
+    />
+
+
+    <!-- Leases Menu -->
+    <menuitem id="menu_lease"
+              name="Leases"
+              parent="menu_real_estate_root"
+              action="action_real_estate_lease"
+              groups="base.group_user,-real__estate.group_lease_user,-real__estate.group_lease_manager"
+              sequence="40"/>
+
+</odoo>

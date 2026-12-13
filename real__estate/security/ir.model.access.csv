@@ -1,2 +1,10 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_real__estate_real__estate,real__estate.real__estate,model_real__estate_real__estate,base.group_user,1,1,1,1
+access_property_user,property.user,model_real_estate_property,base.group_user,1,1,1,0
+access_property_agent,property.agent,model_real_estate_property,group_agent,1,1,1,0
+access_property_manager,property.manager,model_real_estate_property,group_property_manager,1,1,1,1
+access_tenant_user,tenant.user,model_real_estate_tenant,base.group_user,1,1,1,0
+access_tenant_agent,tenant.agent,model_real_estate_tenant,group_agent,1,1,1,0
+access_tenant_manager,tenant.manager,model_real_estate_tenant,group_tenant_manager,1,1,1,1
+access_lease_user,lease.user,model_real_estate_lease,base.group_user,1,1,1,0
+access_lease_agent,lease.agent,model_real_estate_lease,group_agent,1,1,1,0
+access_lease_manager,lease.manager,model_real_estate_lease,group_lease_manager,1,1,1,1
