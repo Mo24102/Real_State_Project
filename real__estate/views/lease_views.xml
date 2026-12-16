@@ -47,12 +47,16 @@
 
                 <header>
 
-                    
-                           
+
+
                     <field name="state" widget="statusbar"/>
                     <button name="action_active" string="Activate" type="object" invisible="state == 'active'" class="oe_highlight"/>
                     <button name="action_at_risk" string="At Risk" type="object" invisible="state == 'at_risk'" class="oe_highlight"/>
                     <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                    <button name="%(real__estate.action_maintenance_request_wizard)d" string="Maintenance Request" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
+                    <button name="%(real__estate.action_payment_wizard)d" string="Payment" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
+
+
 
                 </header>
 
@@ -95,6 +99,7 @@
 
                         <field name="monthly_rent" />
                         <field name="deposit_paid"/>
+                        <field name="total_payment" readonly="1"/>
 
                     </group>
                     <notebook>
@@ -102,6 +107,24 @@
                         <page string="Notes">
 
                             <field name="notes" readonly="1"/>
+                        </page>
+                        <page string="Payment">
+
+                            <field name="payment_ids">
+
+                                <tree create = 'false'  delete="false">
+
+                                    <field name="name" />
+                                    <field name="due_date"/>
+                                    <field name="amount"/>
+                                    <field name="payment_date"/>
+                                    <field name="payment_method_id"/>
+
+
+                                </tree>
+
+                            </field>
+
                         </page>
                     </notebook>
 
@@ -138,7 +161,7 @@
                     name="draft"
                     string="Draft"
                     domain="[('state', '=', 'draft')]"
-                    
+
                 />
 
                 <filter

@@ -2,16 +2,13 @@
 <odoo>
 
     <!-- MAIN MENU -->
-
     <menuitem
         id="menu_real_estate_root"
         name="Real Estate"
         sequence="10"
     />
 
-
     <!-- PROPERTY MENU -->
-
     <menuitem
         id="menu_real_estate_property"
         name="Properties"
@@ -20,9 +17,7 @@
         sequence="10"
     />
 
-
     <!-- TENANT MENU -->
-
     <menuitem
         id="menu_real_estate_tenant"
         name="Tenants"
@@ -31,13 +26,57 @@
         sequence="20"
     />
 
+    <!-- LEASES MENU -->
+    <menuitem
+        id="menu_lease"
+        name="Leases"
+        parent="menu_real_estate_root"
+        action="action_real_estate_lease"
+        groups="base.group_user"
+        sequence="40"
+    />
 
-    <!-- Leases Menu -->
-    <menuitem id="menu_lease"
-              name="Leases"
-              parent="menu_real_estate_root"
-              action="action_real_estate_lease"
-              groups="base.group_user,-real__estate.group_lease_user,-real__estate.group_lease_manager"
-              sequence="40"/>
+    <!-- LEASE PAYMENTS (side by side with Payment Methods) -->
+    <menuitem
+        id="menu_lease_payment"
+        name="Lease Payments"
+        parent="menu_real_estate_root"
+        action="action_lease_payment"
+        sequence="50"
+    />
 
+    <!-- PAYMENT METHODS -->
+    <menuitem
+        id="menu_payment_method"
+        name="Payment Methods"
+        parent="menu_real_estate_root"
+        action="action_payment_method"
+        sequence="60"
+    />
+    <menuitem id="menu_maintenance_request"
+        name="Maintenance"
+        parent="menu_real_estate_root"
+        action="action_maintenance_request"
+        sequence="70"/>
+    <!-- Properties Listing page -->
+    <record id="website_menu_properties" model="website.menu">
+        <field name="name">Properties</field>
+        <field name="url">/properties</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">15</field>
+    </record>
+    <record id="website_menu_tenants" model="website.menu">
+        <field name="name">tenants</field>
+        <field name="url">/tenants</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">15</field>
+    </record>
+
+    <!-- Property Search / Availability page -->
+    <record id="website_menu_property_search" model="website.menu">
+        <field name="name">Find a Property</field>
+        <field name="url">/properties/search</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">20</field>
+    </record>
 </odoo>

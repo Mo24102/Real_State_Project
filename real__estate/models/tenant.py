@@ -18,6 +18,8 @@ class Tenant(models.Model):
     age = fields.Integer(string='Age',tracking=True)
     notes = fields.Text(string='Notes')
     active = fields.Boolean(string='Active', default=True)
+    lease_count = fields.Integer(compute='_compute_lease_count')
+    user_id = fields.Many2one('res.users', string='Related User', index=True)
     lease_ids = fields.One2many(
         'real_estate.lease',
         'tenant_id',
@@ -49,22 +51,24 @@ class Tenant(models.Model):
     @api.onchange('property_type')
     def _onchange_property_type(self):
         for tenant in self:
-            
-            if tenant.property_type:
-                property_type = dict(
-                    tenant._fields['property_type'].selection
-                ).get(tenant.property_type, tenant.property_type)
-                tenant.notes = f'Property type is {property_type}'
-    
-    @api.model
-    def create(self, vals):
+            tenant.notes = tenant.property_type
+            # if tenant.property_type:
+            #     property_type = dict(
+            #         tenant._fields['property_type'].selection
+            #     ).get(tenant.property_type, tenant.property_type)
+            #     tenant.notes = f'Property type is {property_type}'
+
+    @api.model_create_multi
+    def create(self, vals_list):
         """Override create to calculate age based on date_of_birth"""
-        if 'date_of_birth' in vals:
-            data_of_birth = fields.Date.from_string(vals['date_of_birth'])
-            today = fields.Date.today()
-            age = today.year - data_of_birth.year 
-            vals['age'] = age
-        return super(Tenant, self).create(vals) 
+        today = fields.Date.today()
+        for vals in vals_list:
+            if vals.get('date_of_birth'):
+                date_of_birth = fields.Date.to_date(vals['date_of_birth'])
+                if date_of_birth > today:
+                    raise UserError("Date of birth cannot be in the future.")
+                vals['age'] = today.year - date_of_birth.year
+        return super().create(vals_list)
     def write(self, vals):
         """Override write to recalculate age if date_of_birth is updated"""
         if 'date_of_birth' in vals:
@@ -72,16 +76,16 @@ class Tenant(models.Model):
             today = fields.Date.today()
             if data_of_birth > today:
                 raise UserError("Date of birth cannot be in the future.")
-            age = today.year - data_of_birth.year 
+            age = today.year - data_of_birth.year
             vals['age'] = age
         return super(Tenant, self).write(vals)
-    
+
     # def get_tenant_Name(self):
-    #     """Get tenant name""" 
+    #     """Get tenant name"""
     #     for record in self:
     #         if record.active:
     #             record.write({'notes': 'Is active '})
-                
+
     #         else:
     #             record.write({'notes': record.name})
     def get_tenant_Name(self):
@@ -89,7 +93,7 @@ class Tenant(models.Model):
                 raise AccessError("Only Tenant Managers can mark Tenants as available.")
             for record in self:
                 record.write({'available': True})
-            
+
     def copy(self,default=None):
         self.ensure_one()
 
@@ -102,3 +106,28 @@ class Tenant(models.Model):
         default['notes'] = "Is not villa"
 
         return super().copy(default)
+
+
+
+
+
+
+
+    @api.depends('lease_ids')
+    def _compute_lease_count(self):
+        data = self.env['real_estate.lease']._read_group(
+            [('tenant_id', 'in', self.ids)],
+            ['tenant_id'], ['__count'],
+        )
+        mapped = {tenant.id: count for tenant, count in data}
+        for rec in self:
+            rec.lease_count = mapped.get(rec.id, 0)
+
+
+    def action_view_leases(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window']._for_xml_id(
+            'real__estate.action_real_estate_lease')
+        action['domain'] = [('tenant_id', '=', self.id)]
+        action['context'] = {'default_tenant_id': self.id}
+        return action

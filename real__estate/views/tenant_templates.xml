@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="tenant_listing_page" name="Tenant Records">
+        <t t-call="website.layout">
+            <t t-set="head_title">Tenant Records</t>
+            <div id="wrap" class="oe_structure">
+                <div class="container mt-5 mb-5">
+                    <h1 class="text-center mb-4">Tenant</h1>
+                    <t t-if="not tenants">
+                        <div class="alert alert-info text-center">
+                            No active tenant records found.
+                        </div>
+                    </t>
+                    <div t-else="" class="row">
+                        <t t-foreach="tenants" t-as="tenant">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h2 class="h5 card-title" t-esc="tenant.name"/>
+                                        <p class="card-text mb-1">
+                                            <strong>Property type:</strong>
+                                            <span t-field="tenant.property_type"/>
+                                        </p>
+                                        <p class="card-text mb-0">
+                                            <strong>Date joined:</strong>
+                                            <span t-field="tenant.date_joined"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

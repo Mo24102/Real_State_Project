@@ -25,28 +25,39 @@
     'summary': 'Manage Properties, Tenants and Lease Agreements',
     'version': '17.0.1.0.0',
 
-    
+
     'license': 'LGPL-3',
 
     'depends': [
         'base',
+        'mail',
         'crm',
+        'website',
     ],
     # always loaded
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'views/payment_views.xml',
         'views/crm_lead_views.xml',
         'views/contact.xml',
         'views/property_views.xml',
+        'views/property_templates.xml',
+        'views/portal_templates.xml',
+        'views/tenant_templates.xml',
+        'views/website_menu_data.xml',
         'views/tenant_views.xml',
         'data/sequence.xml',
+        'data/maintenance_sequence.xml',
+        'wizard/maintenance_request_wizard.xml',
+        'wizard/payment_Wizard.xml',
         'views/lease_views.xml',
-        'views/menu_views.xml'
-        
-        
-        
-        
+        'views/maintenance_views.xml',
+        'views/menu_views.xml',
+
+
+
+
     ],
     # only loaded in demonstration mode
     'demo': [

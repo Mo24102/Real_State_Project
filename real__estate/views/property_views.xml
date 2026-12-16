@@ -50,7 +50,18 @@
                     <button name="get_available_property" string="Get Property Name" type="object"  class="oe_highlight"/>
                 </header>
                 <sheet>
-
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leases" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o" invisible="lease_count == 0">
+                            <field name="lease_count" widget="statinfo" string="Leases"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Property Name"/>
+                        </h1>
+                    </div>
                     <div class="oe_title">
 
                         <label for="name"/>
@@ -91,11 +102,11 @@
 
                         </page>
 
-                        <page string="Lease Agreements">
+                        <page string="Lease ">
 
                             <field name="lease_ids">
 
-                                <tree>
+                                <tree create = 'false'  delete="false">
 
                                     <field name="name"/>
                                     <field name="tenant_id"/>

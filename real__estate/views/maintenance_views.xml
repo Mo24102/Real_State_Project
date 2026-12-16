@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List -->
+    <record id="view_maintenance_request_tree" model="ir.ui.view">
+        <field name="name">maintenance.request.tree</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="urgency == 'emergency'"
+                  decoration-warning="urgency == 'high'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="tenant_id"/>
+                <field name="issue_type"/>
+                <field name="urgency"/>
+                <field name="assigned_to"/>
+                <field name="scheduled_date"/>
+                <field name="state" widget="badge"/>
+                <field name="actual_cost" optional="show"/>
+                <!-- <field name="service_fee" optional="hide"/> -->
+                <field name="total_cost" sum="Total" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_maintenance_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_assign" string="Assign" type="object"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_start" string="Start Work" type="object"
+                            class="btn-primary" invisible="state != 'assigned'"/>
+                    <button name="action_done" string="Mark Completed" type="object"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,assigned,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Request">
+                            <field name="lease_id"/>
+                            <field name="property_id"/>
+                            <field name="tenant_id"/>
+                            <field name="tenant_phone"/>
+                            <field name="issue_type"/>
+                            <field name="urgency"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="preferred_date"/>
+                            <field name="assigned_to"/>
+                            <field name="scheduled_date"/>
+                            <field name="completion_date"/>
+                            <field name="actual_cost"/>
+
+                            <!-- <field name="fee_percent"/>
+                            <field name="service_fee"/> -->
+                            <field name="total_cost" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Describe the problem..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_maintenance_request_search" model="ir.ui.view">
+        <field name="name">maintenance.request.search</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="tenant_id"/>
+                <field name="assigned_to"/>
+                <filter string="My Requests" name="mine"
+                        domain="[('assigned_to', '=', uid)]"/>
+                <filter string="Emergency" name="emergency"
+                        domain="[('urgency', '=', 'emergency')]"/>
+                <filter string="Open" name="open"
+                        domain="[('state', 'not in', ('done', 'cancelled'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Issue Type" name="group_issue" context="{'group_by': 'issue_type'}"/>
+                    <filter string="Urgency" name="group_urgency" context="{'group_by': 'urgency'}"/>
+                    <filter string="Property" name="group_property" context="{'group_by': 'property_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_maintenance_request" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+</odoo>

@@ -14,8 +14,8 @@
 
                 <field name="name"/>
                 <field name="email"/>
-                <field name="property_type"/>     
-                <field name="phone"/>     
+                <field name="property_type"/>
+                <field name="phone"/>
                 <field name="mobile"/>
                 <field name="city"/>
                 <field name="date_joined"/>
@@ -40,13 +40,20 @@
             <form string="Tenant">
                        <header> <button name="get_tenant_Name" string="Get Tenant Name" type="object"  class="oe_highlight"/> </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leases" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o" invisible="lease_count == 0">
+                            <field name="lease_count" widget="statinfo" string="Leases"/>
+                        </button>
 
+                   </div>
                     <div class="oe_title">
 
                         <label for="name"/>
 
                         <h1>
                             <field name="name"/>
+
                         </h1>
 
                     </div>
@@ -54,7 +61,7 @@
                     <group>
 
                         <group string="Contact Information">
-
+                            <field name="user_id"/>
                             <field name="email"/>
                             <field name="phone"/>
                             <field name="mobile"/>
@@ -64,7 +71,7 @@
 
                         <group string="Personal Information">
                             <field name="property_type"/>
-                            
+
                             <field name="paid_amount"/>
                             <field name="date_of_birth"/>
                             <field name="age" readonly="1"/>
@@ -83,18 +90,17 @@
 
                         </page>
 
-                        <page string="Lease Agreements">
+                        <page string="Lease">
 
                             <field name="lease_ids">
 
-                                <tree>
+                                <tree create = 'false'  delete="false">
 
-                                    <field name="name"/>
+                                    <field name="name" />
                                     <field name="property_id"/>
                                     <field name="start_date"/>
                                     <field name="end_date"/>
-                                    <field name="monthly_rent"/>
-                                    <field name="state"/>
+
 
                                 </tree>
 
