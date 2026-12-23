@@ -38,7 +38,10 @@
         <field name="arch" type="xml">
 
             <form string="Tenant">
-                       <header> <button name="get_tenant_Name" string="Get Tenant Name" type="object"  class="oe_highlight"/> </header>
+                       <header>
+                    <button name="get_tenant_Name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                    <button name="action_print_tenant_summary" string="Print Tenant Report" type="object" class="btn-primary"/>
+                </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_leases" type="object"
@@ -66,7 +69,7 @@
                             <field name="phone"/>
                             <field name="mobile"/>
                             <field name="city"/>
-
+                             <field name="preferd_payment_method_id"/>
                         </group>
 
                         <group string="Personal Information">

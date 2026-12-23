@@ -45,9 +45,19 @@ class Lease(models.Model):
         'lease_id',
         string='Payments',
     )
+    maintenance_request_ids = fields.One2many(
+        'maintenance.request',
+        'lease_id',
+        string='Maintenance Requests',
+    )
     total_payment = fields.Float(
         string='Total Payments',
         compute='_compute_total_payment',
+        store=True,
+    )
+    total_cost = fields.Float(
+        string='Total Maintenance Cost',
+        compute='_compute_total_cost',
         store=True,
     )
     notes = fields.Text(string='Notes')
@@ -66,6 +76,7 @@ class Lease(models.Model):
         readonly=True,
         copy=False,
     )
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -119,6 +130,11 @@ class Lease(models.Model):
         for lease in self:
             lease.total_payment = sum(lease.payment_ids.mapped('amount'))
 
+    @api.depends('maintenance_request_ids.total_cost')
+    def _compute_total_cost(self):
+        for lease in self:
+            lease.total_cost = sum(lease.maintenance_request_ids.mapped('total_cost'))
+
 
     def action_active(self):
         self.write({'state': 'active'})
@@ -130,3 +146,44 @@ class Lease(models.Model):
         """Get tenant name"""
         for record in self:
             record.write({'notes': record.tenant_id.name})
+
+
+class LeaseBulkStatusWizard(models.TransientModel):
+    _name = 'lease.bulk.status.wizard'
+    _description = 'Bulk Update Lease Status'
+
+    lease_ids = fields.Many2many(
+        'real_estate.lease',
+        string='Leases',
+        readonly=True,
+    )
+    status = fields.Selection(
+        [
+            ('draft', 'Draft'),
+            ('active', 'Active'),
+            ('at_risk', 'At Risk'),
+            ('expired', 'Expired'),
+            ('cancelled', 'Cancelled'),
+        ],
+        string='Status',
+        required=True,
+    )
+
+    def action_apply(self):
+        self.ensure_one()
+        if not self.lease_ids:
+            return {'type': 'ir.actions.act_window_close'}
+
+        self.lease_ids.write({'state': self.status})
+        status_label = dict(self._fields['status'].selection).get(self.status)
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Lease Status Updated',
+                'message': (f'Updated {len(self.lease_ids)} leases to {status_label}.'
+                ),
+                'type': 'success',
+                'next': {'type': 'ir.actions.act_window_close'},
+            },
+        }

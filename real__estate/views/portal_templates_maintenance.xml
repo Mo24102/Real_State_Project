@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_maintenance" name="Portal - My Maintenance Requests">
+        <t t-call="portal.portal_layout">
+            <div class="container mt16 o_portal_portlets">
+                <div class="row">
+                    <div class="col-12">
+                        <nav class="breadcrumb" aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a href="/my/home">My Account</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    My Maintenance Requests
+                                </li>
+                            </ol>
+                        </nav>
+                        <h1 class="mb16">My Maintenance </h1>
+                    </div>
+                </div>
+                <t t-if="maintenance_requests">
+                    <div class="row">
+                        <t t-foreach="maintenance_requests" t-as="maintenance_request">
+                            <div class="col-md-6 mb16">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-2">
+                                            <t t-esc="maintenance_request.property_id.name or 'Property not specified'"/>
+                                        </h5>
+                                        <p class="mb-1">
+                                            <strong>Urgency:</strong>
+                                            <span t-field="maintenance_request.urgency"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Tenant:</strong>
+                                            <t t-esc="maintenance_request.tenant_id.name or 'Tenant not specified'"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="alert alert-info" role="alert">
+                        No maintenance requests are assigned to your account.
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_maintenance_menu" name="Portal My Home: My Maintenance Requests"
+              inherit_id="portal.portal_my_home" priority="32">
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'fa fa-wrench'"/>
+                <t t-set="title">My Maintenance</t>
+                <t t-set="text">View maintenance requests assigned to you.</t>
+                <t t-set="url" t-value="'/my/maintenance'"/>
+                <t t-set="config_card" t-value="True"/>
+                <t t-set="placeholder_count" t-value="'maintenance_request_count'"/>
+            </t>
+        </div>
+    </template>
+</odoo>

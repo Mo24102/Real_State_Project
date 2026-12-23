@@ -45,8 +45,7 @@ class MaintenanceRequest(models.Model):
     fee_percent = fields.Float(string='Fee %', default=30.0)
     service_fee = fields.Float(string='Service Fee (30%)',
                                compute='_compute_total_cost', store=True)
-    total_cost = fields.Float(string='Total Cost',
-                              compute='_compute_total_cost', store=True)
+    total_cost = fields.Float(string='Total Cost',compute='_compute_total_cost', store=True)
 
     def action_submit(self):
         self.ensure_one()

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_payments" name="Tenant Portal - My Payments">
+        <t t-call="portal.portal_layout">
+            <div class="container mt16 o_portal_portlets">
+                <div class="row">
+                    <div class="col-12">
+                        <nav class="breadcrumb" aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a href="/my/home">My Account</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">My Payments</li>
+                            </ol>
+                        </nav>
+                        <h1 class="mb16">My Payments</h1>
+                        <t t-if="tenant">
+                            <p>
+                                Hello <strong><t t-esc="tenant.name"/></strong>. Below are the payments linked to your tenant account.
+                            </p>
+                        </t>
+                        <t t-else="">
+                            <div class="alert alert-warning" role="alert">
+                                No tenant record is linked to your user account. Please contact your property manager to enable portal payment access.
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <t t-if="payments">
+                    <div class="row">
+                        <t t-foreach="payments" t-as="payment">
+                            <div class="col-md-6 mb16">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-2">
+                                            <t t-esc="payment.lease_id.property_id.name or payment.lease_id.name"/>
+                                        </h5>
+                                        <p class="text-muted mb-2">
+                                            <strong>Lease:</strong>
+                                            <t t-esc="payment.lease_id.name"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Due Date:</strong>
+                                            <t t-esc="payment.due_date or '—'"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Amount Due:</strong>
+                                            <t t-esc="payment.amount"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Payment Date:</strong>
+                                            <t t-esc="payment.payment_date or '—'"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Payment Method:</strong>
+                                            <t t-esc="payment.payment_method_id.name or '—'"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Status:</strong>
+                                            <t t-if="payment.payment_date">Paid</t>
+                                            <t t-else="">Due</t>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="alert alert-info" role="alert">
+                        No payment records were found for your tenant account.
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_payments_menu" name="Portal My Home: My Payments" inherit_id="portal.portal_my_home" priority="31">
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'fa fa-credit-card'"/>
+                <t t-set="title">My Payments</t>
+                <t t-set="text">Review payment due dates, amounts, and payment history.</t>
+                <t t-set="url" t-value="'/my/payments'"/>
+                <t t-set="config_card" t-value="True"/>
+                <t t-set="placeholder_count" t-value="'payment_count'"/>
+            </t>
+        </div>
+    </template>
+</odoo>

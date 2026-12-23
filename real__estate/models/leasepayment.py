@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-
+from odoo.exceptions import ValidationError
 class LeasePayment(models.Model):
     _name = 'lease.payment'
     _description = 'Lease Payment'
@@ -15,3 +15,10 @@ class LeasePayment(models.Model):
         'real_estate.payment.method',
         string='Payment Method',
     )
+    
+    @api.constrains("payment_method_id", "lease_id")
+    def _check_payment(self):
+        for rec in self:    
+           if rec.payment_method_id and rec.lease_id.tenant_id.preferd_payment_method_id:
+               if rec.lease_id.tenant_id.preferd_payment_method_id != rec.payment_method_id:
+                   raise ValidationError("Cannot use Cash payment method when the tenant's preferred method is Bank.")

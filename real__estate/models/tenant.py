@@ -1,6 +1,7 @@
-from odoo import models, fields, api
+from odoo import models, fields, api, models
 from odoo.exceptions import UserError
 from odoo.exceptions import AccessError
+from odoo.exceptions import ValidationError
 
 class Tenant(models.Model):
     _name = 'real_estate.tenant'
@@ -9,6 +10,7 @@ class Tenant(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     # === CORE FIELDS ===
     name = fields.Char(string='Tenant Name', required=True, index=True, tracking=True)
+    external_id=fields.Char( )
     email = fields.Char(string='Email', required=True, index=True, tracking=True)
     phone = fields.Char(string='Phone ' , required=True)
     mobile = fields.Char(string='Mobile Number')
@@ -25,6 +27,10 @@ class Tenant(models.Model):
         'tenant_id',
         string='Lease Agreements',
     )
+    preferd_payment_method_id = fields.Many2one(
+        'real_estate.payment.method',
+        string=' preferd Payment Method',
+    )
     paid_amount = fields.Float(
         string='paid_amount',
         compute='_compute_paid_amount',
@@ -36,6 +42,9 @@ class Tenant(models.Model):
             ('villa', 'Villa'),
             ('commercial', 'Commercial'),
         ], string='Property Type', required=True)
+    def action_print_tenant_summary(self):
+        self.ensure_one()
+        return self.env.ref('real__estate.action_report_tenant_summary').report_action(self)
 
     @api.depends('lease_ids.state','lease_ids.monthly_rent','lease_ids.deposit_paid')
     def _compute_paid_amount(self):
@@ -65,9 +74,11 @@ class Tenant(models.Model):
         for vals in vals_list:
             if vals.get('date_of_birth'):
                 date_of_birth = fields.Date.to_date(vals['date_of_birth'])
+                
                 if date_of_birth > today:
                     raise UserError("Date of birth cannot be in the future.")
                 vals['age'] = today.year - date_of_birth.year
+                
         return super().create(vals_list)
     def write(self, vals):
         """Override write to recalculate age if date_of_birth is updated"""
@@ -131,3 +142,13 @@ class Tenant(models.Model):
         action['domain'] = [('tenant_id', '=', self.id)]
         action['context'] = {'default_tenant_id': self.id}
         return action
+    
+    # _sql_constraints = [
+    #     ('email_unique', 'UNIQUE(email)', 'Email must be unique! This email is already registered.'),
+    # ]
+    
+    @api.constrains("age")
+    def _check_age(self):
+        for record in self:
+            if record.age and record.age < 20:
+                raise ValidationError(_("Age must be at least 20."))

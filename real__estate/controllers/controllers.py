@@ -159,12 +159,20 @@ class RealEstatePortal(CustomerPortal):
             ('user_id', '=', request.env.user.id)
         ], limit=1)
         lease_count = 0
+        payment_count = 0
         if tenant:
             lease_count = request.env['real_estate.lease'].sudo().search_count([
                 ('tenant_id', '=', tenant.id)
             ])
+            payment_count = request.env['lease.payment'].sudo().search_count([
+                ('lease_id.tenant_id', '=', tenant.id)
+            ])
         values.update({
             'lease_count': lease_count,
+            'payment_count': payment_count,
+            'maintenance_request_count': request.env['maintenance.request'].sudo().search_count([
+                ('assigned_to', '=', request.env.user.id)
+            ]),
             'tenant': tenant,
         })
         return values
@@ -186,3 +194,23 @@ class RealEstatePortal(CustomerPortal):
             'leases': leases,
         })
         return request.render('real__estate.portal_my_leases', values)
+
+    @http.route('/my/payments', type='http', auth='user', website=True)
+    def portal_my_payments(self, **kw):
+        values = self._prepare_portal_layout_values()
+        tenant = values.get('tenant')
+        payments = request.env['lease.payment'].sudo().browse()
+        if tenant:
+            payments = request.env['lease.payment'].sudo().search([
+                ('lease_id.tenant_id', '=', tenant.id)
+            ], order='due_date desc, id desc')
+        values['payments'] = payments
+        return request.render('real__estate.portal_my_payments', values)
+
+    @http.route('/my/maintenance', type='http', auth='user', website=True)
+    def portal_my_maintenance(self, **kw):
+        values = self._prepare_portal_layout_values()
+        values['maintenance_requests'] = request.env['maintenance.request'].sudo().search([
+            ('assigned_to', '=', request.env.user.id)
+        ], order='create_date desc, id desc')
+        return request.render('real__estate.portal_my_maintenance', values)

@@ -2,3 +2,4 @@
 
 from . import controllers
 from . import models , wizard
+from . import report

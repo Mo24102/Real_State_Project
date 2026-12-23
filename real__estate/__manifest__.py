@@ -33,6 +33,7 @@
         'mail',
         'crm',
         'website',
+        'portal',
     ],
     # always loaded
     'data': [
@@ -44,6 +45,8 @@
         'views/property_views.xml',
         'views/property_templates.xml',
         'views/portal_templates.xml',
+        'views/portal_templates_payment.xml',
+        'views/portal_templates_maintenance.xml',
         'views/tenant_templates.xml',
         'views/website_menu_data.xml',
         'views/tenant_views.xml',
@@ -54,10 +57,10 @@
         'views/lease_views.xml',
         'views/maintenance_views.xml',
         'views/menu_views.xml',
-
-
-
-
+        'report/report.xml',
+        'report/property_report_templat.xml',
+        'report/tenant_report_templat.xml',
+        'report/lease_report_templat.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

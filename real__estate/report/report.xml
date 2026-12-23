@@ -1,0 +1,33 @@
+<odoo>
+    <record id="action_report_property_summary" model="ir.actions.report">
+        <field name="name">Property Summary</field>
+        <field name="model">real_estate.property</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real__estate.report_property_summary</field>
+        <field name="report_file">real__estate.report_property_summary</field>
+        <field name="binding_model_id" ref="model_real_estate_property"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Property Summary - %s' % (object.name)</field>
+    </record>
+    <record id="action_report_tenant_summary" model="ir.actions.report">
+        <field name="name">Tenant Summary</field>
+        <field name="model">real_estate.tenant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real__estate.report_tenant_summary</field>
+        <field name="report_file">real__estate.report_tenant_summary</field>
+        <field name="binding_model_id" ref="model_real_estate_tenant"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Tenant Summary - %s' % (object.name)</field>
+    </record>
+    <record id="action_report_lease_summary" model="ir.actions.report">
+        <field name="name">Lease Maintenance and Payments</field>
+        <field name="model">real_estate.lease</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real__estate.report_lease_summary</field>
+        <field name="report_file">real__estate.report_lease_summary</field>
+        <field name="binding_model_id" ref="model_real_estate_lease"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Lease Report - %s' % (object.name)</field>
+    </record>
+</odoo>
+

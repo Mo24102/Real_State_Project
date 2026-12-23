@@ -48,6 +48,7 @@
                     <button name="mark_as_available" string="Mark as Available" type="object" invisible="available" class="oe_highlight"/>
                     <button name="mark_as_not_available" string="Mark as Not Available" type="object" invisible="not available" class="oe_highlight"/>
                     <button name="get_available_property" string="Get Property Name" type="object"  class="oe_highlight"/>
+                    <button name="action_print_property_summary" string="Print PDF Report" type="object" class="btn-primary"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -202,5 +203,14 @@
                ref="view_property_search"/>
 
     </record>
-
+    <!-- Bulk action available from the selected properties list -->
+    <record id="action_available" model="ir.actions.server">
+        <field name="name">Bulk Available</field>
+        <field name="model_id" ref="model_real_estate_property"/>
+        <field name="binding_model_id" ref="model_real_estate_property"/>
+        <field name="binding_view_types">list,form</field>  
+        <!-- <field name="binding_view_types">form</field> -->
+        <field name="state">code</field>
+        <field name="code">records.action_available()</field>
+    </record>
 </odoo>
